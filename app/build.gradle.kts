@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-  namespace = "com.sadamusic.player"
+  namespace = "com.abesti.player"
   compileSdk = 36
 
   defaultConfig {
-    applicationId = "com.sadamusic.player"
+    applicationId = "com.abesti.player"
     minSdk = 26
     targetSdk = 36
     versionCode = 110
@@ -19,12 +19,12 @@ android {
 
   signingConfigs {
     create("release") {
-      val ksPath = System.getenv("SADA_KEYSTORE_PATH")
+      val ksPath = System.getenv("ABESTI_KEYSTORE_PATH")
       if (!ksPath.isNullOrBlank() && file(ksPath).exists()) {
         storeFile = file(ksPath)
-        storePassword = System.getenv("SADA_KEYSTORE_PASSWORD") ?: ""
-        keyAlias = System.getenv("SADA_KEY_ALIAS") ?: ""
-        keyPassword = System.getenv("SADA_KEY_PASSWORD") ?: ""
+        storePassword = System.getenv("ABESTI_KEYSTORE_PASSWORD") ?: ""
+        keyAlias = System.getenv("ABESTI_KEY_ALIAS") ?: ""
+        keyPassword = System.getenv("ABESTI_KEY_PASSWORD") ?: ""
       }
     }
   }

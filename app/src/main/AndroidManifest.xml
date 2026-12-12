@@ -16,7 +16,7 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
-        android:name=".SadaApplication"
+        android:name=".AbestiApplication"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -24,14 +24,14 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Sada"
+        android:theme="@style/Theme.ABESTI"
         android:usesCleartextTraffic="false">
 
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTop"
-            android:theme="@style/Theme.Sada">
+            android:theme="@style/Theme.ABESTI">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -46,7 +46,7 @@
 
         <!-- Persistent Background Audio Playback Service (Media3 + MediaSession) -->
         <service
-            android:name=".audio.SadaPlaybackService"
+            android:name=".audio.AbestiPlaybackService"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -57,36 +57,36 @@
 
         <!-- Home Screen Widget 1: Minimalist Floating Capsule (4x1) -->
         <receiver
-            android:name=".widget.SadaCapsuleWidgetProvider"
+            android:name=".widget.AbestiCapsuleWidgetProvider"
             android:exported="true"
             android:label="@string/widget_capsule_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="com.sadamusic.player.WIDGET_TOGGLE_PLAY" />
-                <action android:name="com.sadamusic.player.WIDGET_NEXT" />
-                <action android:name="com.sadamusic.player.WIDGET_PREV" />
-                <action android:name="com.sadamusic.player.WIDGET_SHUFFLE" />
+                <action android:name="com.abesti.player.WIDGET_TOGGLE_PLAY" />
+                <action android:name="com.abesti.player.WIDGET_NEXT" />
+                <action android:name="com.abesti.player.WIDGET_PREV" />
+                <action android:name="com.abesti.player.WIDGET_SHUFFLE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/sada_widget_capsule_info" />
+                android:resource="@xml/abesti_widget_capsule_info" />
         </receiver>
 
         <!-- Home Screen Widget 2: Minimalist Studio Card (4x2) -->
         <receiver
-            android:name=".widget.SadaCardWidgetProvider"
+            android:name=".widget.AbestiCardWidgetProvider"
             android:exported="true"
             android:label="@string/widget_card_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="com.sadamusic.player.WIDGET_TOGGLE_PLAY" />
-                <action android:name="com.sadamusic.player.WIDGET_NEXT" />
-                <action android:name="com.sadamusic.player.WIDGET_PREV" />
-                <action android:name="com.sadamusic.player.WIDGET_SHUFFLE" />
+                <action android:name="com.abesti.player.WIDGET_TOGGLE_PLAY" />
+                <action android:name="com.abesti.player.WIDGET_NEXT" />
+                <action android:name="com.abesti.player.WIDGET_PREV" />
+                <action android:name="com.abesti.player.WIDGET_SHUFFLE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/sada_widget_card_info" />
+                android:resource="@xml/abesti_widget_card_info" />
         </receiver>
 
     </application>

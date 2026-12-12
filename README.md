@@ -1,11 +1,11 @@
 <div align="center">
 
-<img src="docs/sada-hero-banner.jpg" alt="Sada — Pure offline Android music player with 3D audio-reactive particle sculpture" width="100%" />
+<img src="docs/abesti-hero-banner.jpg" alt="ABESTI — Pure offline Android music player with 3D audio-reactive particle simulation" width="100%" />
 
 <br />
 <br />
 
-# Sada
+# ABESTI
 
 ### Pure, calm, 100% offline Android music player.
 
@@ -14,7 +14,7 @@ Inspired by the reliability of **Auxio** — crafted with a minimalist studio in
 [![Android](https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-111111?style=flat-square)](https://developer.android.com)
 [![Stack](https://img.shields.io/badge/Kotlin-Compose%20%2B%20Media3%20%2B%20GLES2-2563EB?style=flat-square)](#architecture)
 [![Privacy](https://img.shields.io/badge/Network%20Permissions-0-16A34A?style=flat-square)](#privacy--security)
-[![APK](https://img.shields.io/badge/Release%20APK-~2.6%20MB-374151?style=flat-square)](#build-from-source)
+[![APK](https://img.shields.io/badge/Release%20APK-~2.7%20MB-374151?style=flat-square)](#build-from-source)
 [![License: MIT](https://img.shields.io/badge/License-MIT-6B7280?style=flat-square)](LICENSE)
 
 </div>
@@ -23,15 +23,18 @@ Inspired by the reliability of **Auxio** — crafted with a minimalist studio in
 
 ## Real-Time 3D Audio-Reactive Particle Engine
 
-Sada replaces static placeholders with a live, frameless **6,800-particle 3D organic manifold** rendered directly over the player backdrop using **OpenGL ES 2.0 on a transparent `TextureView`** — zero borders, zero cards, zero artificial neon glow.
+ABESTI replaces static placeholders with a live, frameless **3D Audio-Reactive Particle Simulation** rendered directly over the player backdrop using **OpenGL ES 2.0 on a transparent `TextureView`** — zero borders, zero cards, zero artificial neon glow.
+
+- **3D Listener (`3D Listener`)**: A seated person wearing large over-ear studio headphones in a mid-century lounge armchair, constructed from **~7,400 GPU-skinned 3D particles** with calm breathing, Bass-synced head nodding, rhythmic foot tapping, and subtle upper-body/hand groove.
+- **3D Sphere (`3D Sphere`)**: A 6,800-particle organic folded manifold driven continuously by live frequency bands.
 
 | Audio Signal | Real-Time Extraction | Visual Response |
 | :--- | :--- | :--- |
-| **Silence / Pause** | RMS below noise floor (`< 0.011`) | Smoothly settles and freezes in its exact current organic pose (`0` motion, GPU thread sleeps) |
-| **Loudness (RMS)** | Live decoded PCM envelope | Continuously scales flow velocity, rotation drift, and sculptural breathing |
-| **Bass (`20–250 Hz`)** | 512-pt Hann-windowed FFT | Drives deep radial lobe expansion and slow core-axis torsion |
-| **Mid (`250–2500 Hz`)** | 512-pt Hann-windowed FFT | Morphs organic fold curvature, ribbon torsion, and harmonic wave coupling |
-| **High (`2.5–14 kHz`)** | 512-pt Hann-windowed FFT | Adds crisp fine edge ripples and delicate outer-mist shimmer |
+| **Silence / Pause** | RMS below noise floor (`< 0.011`) | Musical motion settles & freezes cleanly (`0` energy, GPU thread sleeps when hidden) |
+| **Loudness (RMS)** | Live decoded PCM envelope | Continuously scales motion intensity, rotation drift, and sculptural breathing |
+| **Bass (`20–250 Hz`)** | 512-pt Hann-windowed FFT | Drives head nodding, rhythmic foot tapping, and radial expansion |
+| **Mid (`250–2500 Hz`)** | 512-pt Hann-windowed FFT | Morphs organic posture sway, hand groove, and fold curvature |
+| **High (`2.5–14 kHz`)** | 512-pt Hann-windowed FFT | Adds crisp fine acoustic shimmer on headphones and outer mist |
 
 - **Real Audio, Zero Microphone Permission**: Decoded PCM frames are tapped directly inside ExoPlayer's `DefaultAudioSink` via a zero-allocation pass-through `BaseAudioProcessor` (`AudioSpectrumProcessor`). No `RECORD_AUDIO` permission and no fake timer animations.
 - **Locked 30 FPS & Battery-Smart**: Paced strictly to 30 FPS (`33.3ms`) on a dedicated GL thread that suspends automatically when paused, off the Player tab, behind overlays, or in the background.
@@ -62,12 +65,12 @@ Sada replaces static placeholders with a live, frameless **6,800-particle 3D org
 ## Architecture
 
 ```text
-app/src/main/kotlin/com/sadamusic/player/
+app/src/main/kotlin/com/abesti/player/
 ├── audio/
 │   ├── AudioSpectrumAnalyzer.kt     # Zero-alloc 512-pt Radix-2 FFT + Bass/Mid/High/RMS/Flux
 │   ├── AudioSpectrumProcessor.kt    # Pass-through Media3 BaseAudioProcessor (no RECORD_AUDIO)
-│   ├── SadaPlaybackService.kt       # Offline MediaSessionService + ExoPlayer + DefaultAudioSink
-│   └── SadaPlaybackController.kt    # Queue, shuffle/repeat, speed, fade-out sleep timer
+│   ├── AbestiPlaybackService.kt     # Offline MediaSessionService + ExoPlayer + DefaultAudioSink
+│   └── AbestiPlaybackController.kt  # Queue, shuffle/repeat, speed, fade-out sleep timer
 ├── data/
 │   ├── MusicLibraryRepository.kt    # Single-pass MediaStore scanner (Songs/Albums/Artists/Folders)
 │   ├── ArtworkLoader.kt             # Zero-dependency bounded LruCache (MediaStore + embedded tags)
@@ -75,15 +78,18 @@ app/src/main/kotlin/com/sadamusic/player/
 │   └── LocalStore.kt                # Private local JSON persistence
 ├── ui/
 │   ├── components/
-│   │   ├── AudioParticleSculpture.kt # Transparent EGL14/GLES2 6,800-particle 3D shader engine
-│   │   └── LivingBackdrop.kt         # Lifecycle-aware 30 FPS ambient gradient canvas
+│   │   ├── HumanPointCloudGenerator.kt # Procedural 7,400-pt seated listener + headphones + chair
+│   │   ├── HumanCharacterRig.kt        # 8-bone hierarchical audio-reactive animation rig
+│   │   ├── HumanParticleSculpture.kt   # GPU-skinned EGL14/GLES2 3D character renderer
+│   │   ├── AudioParticleSculpture.kt   # Transparent EGL14/GLES2 6,800-particle 3D manifold
+│   │   └── LivingBackdrop.kt           # Lifecycle-aware 30 FPS ambient gradient canvas
 │   ├── theme/
-│   │   ├── AlbumColorExtractor.kt    # On-device 32x32 hue-bucket cover palette extractor
-│   │   └── StudioThemes.kt           # 11 built-in Living & Minimal Studio themes
-│   ├── SadaApp.kt                    # Minimalist 4-tab Compose UI
-│   └── OverlaysAndSheets.kt          # Drill-down Settings hub, Queue, Actions & Sort sheets
+│   │   ├── AlbumColorExtractor.kt      # On-device 32x32 hue-bucket cover palette extractor
+│   │   └── StudioThemes.kt             # 11 built-in Living & Minimal Studio themes
+│   ├── AbestiApp.kt                    # Minimalist 4-tab Compose UI
+│   └── OverlaysAndSheets.kt            # Drill-down Settings hub, Queue, Actions & Sort sheets
 └── widget/
-    └── SadaWidgets.kt               # 4×1 Capsule & 4×2 Studio Card AppWidgets
+    └── AbestiWidgets.kt                # 4×1 Capsule & 4×2 Studio Card AppWidgets
 ```
 
 ---
